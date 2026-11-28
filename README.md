@@ -257,8 +257,8 @@ python train_model.py
 
 ### 9. Model Artifact and Output Files
 
-- **Model Artifact:** [`models/random_forest_model.joblib`](file:///home/madhur/Documents/Projects/cloud-autoscaler/models/random_forest_model.joblib) contains the fitted estimator and metadata dictionary (`feature_names`, `prediction_horizon`).
-- **Evaluation Predictions:** [`data/processed/prediction_results.csv`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/prediction_results.csv) records test predictions, actual viewers, and residuals.
+- **Model Artifact:** [`models/random_forest_model.joblib`](models/random_forest_model.joblib) contains the fitted estimator and metadata dictionary (`feature_names`, `prediction_horizon`).
+- **Evaluation Predictions:** [`data/processed/prediction_results.csv`](data/processed/prediction_results.csv) records test predictions, actual viewers, and residuals.
 - **Visualizations:**
   - `actual_vs_predicted.png`: Forecast vs actual viewers across the test set.
   - `scenario_prediction_comparison.png`: 4-panel scenario comparison.
@@ -378,12 +378,12 @@ python run_infrastructure_simulation.py
 ### 8. Output Datasets and Visualizations
 
 - **Datasets (`data/processed/`):**
-  - [`infrastructure_metrics.csv`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/infrastructure_metrics.csv): 480 minute-by-minute aggregate records across all scenarios.
-  - [`server_metrics.csv`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/server_metrics.csv): 960 per-server utilization records across all scenarios.
+  - [`infrastructure_metrics.csv`](data/processed/infrastructure_metrics.csv): 480 minute-by-minute aggregate records across all scenarios.
+  - [`server_metrics.csv`](data/processed/server_metrics.csv): 960 per-server utilization records across all scenarios.
 - **Visualizations (`data/processed/`):**
-  - [`cpu_utilization_comparison.png`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/cpu_utilization_comparison.png): Average CPU utilization across all scenarios with 100% threshold.
-  - [`active_server_load.png`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/active_server_load.png): Individual server CPU load breakdown for Sudden Spike and Normal Traffic.
-  - [`infrastructure_overload.png`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/infrastructure_overload.png): Overloaded server count over time across all 4 scenarios.
+  - [`cpu_utilization_comparison.png`](data/processed/cpu_utilization_comparison.png): Average CPU utilization across all scenarios with 100% threshold.
+  - [`active_server_load.png`](data/processed/active_server_load.png): Individual server CPU load breakdown for Sudden Spike and Normal Traffic.
+  - [`infrastructure_overload.png`](data/processed/infrastructure_overload.png): Overloaded server count over time across all 4 scenarios.
 
 ### 9. Running the Complete Automated Test Suite
 
@@ -490,13 +490,13 @@ Both strategies are configured with identical parameters:
 
 All experimental outputs are saved under `data/processed/`:
 
-1. **Detailed Metrics CSV ([`autoscaling_comparison_metrics.csv`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/autoscaling_comparison_metrics.csv)):**
+1. **Detailed Metrics CSV ([`autoscaling_comparison_metrics.csv`](data/processed/autoscaling_comparison_metrics.csv)):**
    - 960 total records (4 scenarios $\times$ 2 strategies $\times$ 120 minutes).
    - Columns: `scenario`, `strategy`, `minute`, `actual_viewers`, `active_servers`, `cpu_utilization`, `memory_utilization`, `overload_status`, `scaling_action`, `previous_server_count`, `desired_server_count`, `actual_server_count_after_decision`, `predicted_viewers`.
-2. **Scaling Decisions CSV ([`autoscaling_decisions.csv`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/autoscaling_decisions.csv)):**
+2. **Scaling Decisions CSV ([`autoscaling_decisions.csv`](data/processed/autoscaling_decisions.csv)):**
    - 960 individual decision logs with explanatory messages and reasoning.
    - Columns: `scenario`, `strategy`, `minute`, `action`, `reason`, `previous_server_count`, `desired_server_count`, `actual_server_count`, `predicted_viewers`.
-3. **Summary Comparison CSV ([`autoscaling_comparison_summary.csv`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/autoscaling_comparison_summary.csv)):**
+3. **Summary Comparison CSV ([`autoscaling_comparison_summary.csv`](data/processed/autoscaling_comparison_summary.csv)):**
    - Quantitative evaluation aggregating infrastructure stability and efficiency:
      - **Total Overload Intervals:** Count of simulation minutes where `overload_status == True` ($\text{CPU} > 100\%$ or $\text{Memory} > 100\%$).
      - **Overload Percentage:** $(\text{Total Overload Intervals} / \text{Total Intervals}) \times 100\%$.
@@ -539,10 +539,10 @@ All experimental outputs are saved under `data/processed/`:
 
 The experiment generates four high-resolution comparative figures in `data/processed/`:
 
-- [`overload_comparison.png`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/overload_comparison.png): Grouped bar chart comparing total overloaded minutes across all four scenarios.
-- [`average_cpu_comparison.png`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/average_cpu_comparison.png): Average CPU utilization compared against target (70%), scale-down (30%), and capacity (100%) thresholds.
-- [`server_usage_comparison.png`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/server_usage_comparison.png): Total server-minutes and average active server count comparison.
-- [`autoscaling_timeline_comparison.png`](file:///home/madhur/Documents/Projects/cloud-autoscaler/data/processed/autoscaling_timeline_comparison.png): 4-panel stacked timeline tracking incoming viewer demand, active server curves, and individual scale-up/scale-down action events for both strategies.
+- [`overload_comparison.png`](data/processed/overload_comparison.png): Grouped bar chart comparing total overloaded minutes across all four scenarios.
+- [`average_cpu_comparison.png`](data/processed/average_cpu_comparison.png): Average CPU utilization compared against target (70%), scale-down (30%), and capacity (100%) thresholds.
+- [`server_usage_comparison.png`](data/processed/server_usage_comparison.png): Total server-minutes and average active server count comparison.
+- [`autoscaling_timeline_comparison.png`](data/processed/autoscaling_timeline_comparison.png): 4-panel stacked timeline tracking incoming viewer demand, active server curves, and individual scale-up/scale-down action events for both strategies.
 
 #### 9. How to Execute the Autoscaling Comparison Experiment
 
@@ -553,6 +553,73 @@ source .venv/bin/activate
 # Run the complete Stage D3 comparison experiment
 python run_autoscaling_comparison.py
 
-# Run all automated test suites (110 tests across Stages A, B, C, D1, D2, D3)
+# Run all automated test suites (133 tests across Stages A, B, C, D1, D2, D3, and E)
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## Stage E: Interactive Streamlit Dashboard
+
+### 1. Overview and Purpose
+
+Stage E provides an interactive web-based dashboard built using **Streamlit** and **Plotly** to visually analyze and benchmark:
+- Audience workload scenario profiles (Stage A).
+- Random Forest 5-minute lead predictions vs Persistence Baseline (Stage B).
+- Discrete cloud infrastructure simulation and telemetry (Stage C).
+- Comparative autoscaling performance between Reactive and Predictive policies (Stage D3).
+
+### 2. Dependency Installation
+
+To install all required dependencies (including Streamlit and Plotly) into the project virtual environment:
+
+```bash
+# Activate the virtual environment
+source .venv/bin/activate
+
+# Install requirements
+pip install -r requirements.txt
+```
+
+### 3. Launching the Dashboard
+
+Launch the application with the Streamlit CLI:
+
+```bash
+streamlit run app.py
+```
+
+The application opens locally at `http://localhost:8501`.
+
+### 4. Dashboard Sections and Capabilities
+
+The dashboard is structured into four functional tabs alongside interactive sidebar controls:
+
+- **Global Sidebar Controls:**
+  - Scenario Selector: Switch dynamically between *Normal Traffic*, *Sudden Traffic Spike*, *Peak Broadcasting Event*, and *Event Ending*.
+  - Reference System Specifications: Display active capacity parameters (1,000 viewers/server, 70% scale-up target, 30% scale-down target, 2-minute cooldown, 2–30 server bounds).
+  - Uncapped Capacity Disclaimer: Highlights that CPU utilization exceeding 100% represents an uncapped demand-to-capacity ratio in the simulation.
+
+- **Section A: Workload Overview (`📈 A. Workload Overview`):**
+  - Interactive Plotly time-series chart showing audience viewership across 120 simulation minutes.
+  - Highlights live event windows (`event_active == True`) with shaded region annotations.
+  - Metric summary cards: Peak Viewers, Average Viewers, Total Cumulative Viewers (Viewer-Minutes), and Minimum Baseline Viewers.
+  - Raw workload data inspector table.
+
+- **Section B: Workload Prediction (`🤖 B. Workload Prediction`):**
+  - Time-series overlay comparing Actual Demand, Random Forest 5-minute lead forecasts ($t + 5$), and the Persistence Baseline ($t$).
+  - Evaluates forecast accuracy on the purged test set (minutes 93–114) with real-time KPI cards for MAE, RMSE, and error reduction percentage.
+  - Forecast residual error bar chart comparing $|V(t+5) - \hat{V}(t+5)|$ against baseline errors.
+  - Cross-scenario benchmark summary table comparing RF vs Baseline across all 4 traffic profiles.
+
+- **Section C: Autoscaling Comparison (`⚖️ C. Autoscaling Comparison`):**
+  - Head-to-head KPI comparison cards for the selected scenario: Overloaded Intervals, Average CPU Utilization, Maximum CPU Utilization, Total Server-Minutes (compute cost), Average Active Servers, Scale-Up Operations, Scale-Down Operations, and Total Operational Churn.
+  - 3-panel synchronized comparative timeline showing incoming demand, active server allocation trajectories (with scale-up marker events), and average CPU curves for both Reactive and Predictive scalers.
+  - Cross-scenario grouped bar charts for Overloaded Intervals, Average CPU Utilization (with 30%, 70%, and 100% threshold reference lines), and Server Resource Usage (Server-Minutes and Active Servers).
+
+- **Section D: Infrastructure Monitoring (`🖥️ D. Infrastructure Monitoring`):**
+  - Deep-dive operational telemetry tracking CPU Utilization (%), Memory Utilization (%), and Active Server Count over time.
+  - Highlights overload incidents ($\text{CPU} > 100\%$) with red marker annotations.
+  - Policy strategy selector to toggle between Reactive and Predictive execution traces.
+  - Interactive scaling decision event logs displaying timestamped actions, desired server counts, and trigger rationale.
+
